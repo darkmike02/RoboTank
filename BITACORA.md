@@ -31,3 +31,14 @@ Evolucionar la plataforma RoboTank V9 hacia un sistema autónomo cognitivo divid
 * **Bugs Detectados Pendientes de Test Físico:**
   * Umbrales invertidos en `mission_loop.py` (`distancia_parada_p1 = 18` vs `distancia_parada_final = 22.0`).
   * Falta actualización de diccionario `self.angulos` tras ejecutar `mover_brazo_a()`.
+
+### Sesión 03 - Corrección de Deuda Técnica y Sincronización IK (2026-12-23)
+* **Estado:** Completado ✅
+* **Logros:**
+  * Corrección de inversión de umbrales en `mission_loop.py` (`distancia_parada_p1 = 28.0`, `distancia_parada_final = 22.0`).
+  * Inyección de `self.bot.parar()` en las transiciones `ACERCANDO_P1 -> EVALUANDO` y `ACERCANDO_P2 -> CAPTURANDO` para evitar avance residual tras desactivar `pausa_tactica`.
+  * Sincronización del diccionario `self.angulos` dentro de `mover_brazo_a()` en `drivers/robot_controller.py` y uso estandarizado de `self.canales`.
+  * Despliegue de cambios en GitHub (`main`, commit `53ed699`).
+* **Acuerdos / Pendientes para Sesión 04:**
+  * Se pospone el desarrollo del gemelo digital para priorizar pruebas físicas del núcleo autónomo.
+  * Correr prueba de campo con `run_autonomous.py` para validar frenado P1/P2 y ajuste fino de `OFFSET_BRAZO`.
