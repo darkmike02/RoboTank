@@ -161,15 +161,19 @@ class Robot:
         angulos = self.ik.inverse_kinematics(x, y, z)
         if angulos is None: return False
             
-        # Parche de Inversión (Elbow Mirroring) - ¡Funciona Perfecto!
+        # Parche de Inversión (Elbow Mirroring)
         codo_corregido = 270 - angulos['codo']
 
-        # Usamos los ángulos puros sin reducciones
-        servo.ctrl(0, angulos['base'])
+        # Sincronizar estado interno de ángulos
+        self.angulos['base'] = angulos['base']
+        self.angulos['brazo'] = angulos['hombro']
+        self.angulos['muneca'] = codo_corregido
+
+        servo.ctrl(self.canales['base'], self.angulos['base'])
         time.sleep(0.02)
-        servo.ctrl(1, angulos['hombro'])
+        servo.ctrl(self.canales['brazo'], self.angulos['brazo'])
         time.sleep(0.02)
-        servo.ctrl(2, codo_corregido)
+        servo.ctrl(self.canales['muneca'], self.angulos['muneca'])
         time.sleep(0.1)
         return True
 

@@ -24,7 +24,7 @@ class MissionLoop:
         self.canal_tilt = 5
         
         # --- UMBRALES DE DISTANCIA ---
-        self.distancia_parada_p1 = 18
+        self.distancia_parada_p1 = 28.0
         self.distancia_parada_final = 22.0
         
         # --- PARÁMETROS VISUALES ---
@@ -144,6 +144,7 @@ class MissionLoop:
 
             error = dist_actual - self.distancia_parada_p1
             if error <= 0:
+                self.bot.parar()
                 self.tiempo_eval = time.time(); self.muestras_us = []
                 print("🔄 [LOG-EVENTO] -> Transición a EVALUANDO")
                 self.estado = "EVALUANDO"
@@ -207,8 +208,8 @@ class MissionLoop:
 
             error = dist_actual - self.distancia_parada_final
             if error <= 0:
+                self.bot.parar()
                 x_pred, y_pred = self._calcular_xy_desde_radar(dist_actual)
-                #self.pausa_tactica("CAPTURANDO")
                 self.fase_guia = "HOVER"
                 self._grab_intentos = 0
                 print("🔄 [LOG-EVENTO] -> Transición a CAPTURANDO")
